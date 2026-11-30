@@ -1,6 +1,6 @@
 import { createContext, useState, useCallback, useEffect } from "react";
 import type { Dispatch, ReactNode, SetStateAction, } from "react";
-import type { Appointment, Doctor } from "../types";
+import type { Doctor } from "../types";
 import { fetchDoctors } from "../lib/doctors";
 
 interface AppContextValue {
@@ -9,12 +9,10 @@ interface AppContextValue {
     doctorsError: string;
     reloadDoctors: () => void;
     currencySymbol: string;
-    appointments: Appointment[];
-    setAppointments: Dispatch<SetStateAction<Appointment[]>>;
-    removeAppointment: (index: number) => void;
     token: string | null;
     setToken: Dispatch<SetStateAction<string | null>>;
 }
+
 
 export const AppContext = createContext<
     AppContextValue | undefined>(undefined)
@@ -27,7 +25,6 @@ const AppContextProvider = ({ children }: { children: ReactNode }) => {
     const [doctorsLoading, setDoctorsLoading] = useState(true);
     const [doctorsError, setDoctorsError] = useState("");
     const [doctorsVersion, setDoctorsVersion] = useState(0);
-    const [appointments, setAppointments] = useState<Appointment[]>([]);
     const [token, setToken] = useState<string | null>(() => localStorage.getItem('token'))
 
     const reloadDoctors = useCallback(() => {
@@ -67,16 +64,12 @@ const AppContextProvider = ({ children }: { children: ReactNode }) => {
         };
     }, [doctorsVersion]);
 
-    const removeAppointment = (index: number) => {
-        setAppointments((prev) => prev.filter((_, i) => i !== index));
-    };
-
 
     return (
         <AppContext.Provider value={{
             doctors, doctorsLoading,
             doctorsError,
-            reloadDoctors, currencySymbol, appointments, setAppointments, removeAppointment, token, setToken
+            reloadDoctors, currencySymbol, token, setToken
         }}>
             {children}
         </AppContext.Provider>
