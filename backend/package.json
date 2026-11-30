@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon src/server.js",
-    "start": "node src/server.js"
+    "build": "prisma generate --config ./prisma.config.ts",
+    "start": "node src/server.js",
+    "db:status": "prisma migrate status --config ./prisma.config.ts",
+    "db:deploy": "prisma migrate deploy --config ./prisma.config.ts"
   },
   "keywords": [],
   "author": "",
